@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - HealthCare Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-primary" href="../index.html">
+                <i class="fas fa-heartbeat me-2"></i>HealthCare Pro
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Search</label>
+                            <input type="text" class="form-control" id="searchInput" placeholder="Doctor name...">
+                        </div>
+
+                        <!-- Specialty -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Specialty</label>
+                            <select class="form-select" id="specialtyFilter">
+                                <option value="">All Specialties</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="neurology">Neurology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="orthopedics">Orthopedics</option>
+                                <option value="psychiatry">Psychiatry</option>
+                                <option value="general">General Medicine</option>
+                            </select>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Location</label>
+                            <input type="text" class="form-control" id="locationFilter" placeholder="City, State">
+                        </div>
+
+                        <!-- Availability -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Availability</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="availableToday">
+                                <label class="form-check-label" for="availableToday">
+                                    Available Today
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="availableWeekend">
+                                <label class="form-check-label" for="availableWeekend">
+                                    Weekend Hours
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Minimum Rating</label>
+                            <select class="form-select" id="ratingFilter">
+                                <option value="">Any Rating</option>
+                                <option value="4">4+ Stars</option>
+                                <option value="4.5">4.5+ Stars</option>
+                                <option value="5">5 Stars</option>
+                            </select>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Experience</label>
+                            <select class="form-select" id="experienceFilter">
+                                <option value="">Any Experience</option>
+                                <option value="5">5+ Years</option>
+                                <option value="10">10+ Years</option>
+                                <option value="15">15+ Years</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary w-100" onclick="applyFilters()">
+                            <i class="fas fa-search me-2"></i>Apply Filters
+                        </button>
+                        <button class="btn btn-outline-secondary w-100 mt-2" onclick="clearFilters()">
+                            <i class="fas fa-times me-2"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctors List -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">Find Doctors</h2>
+                    <div class="d-flex align-items-center">
+                        <span class="text-muted me-3">Found 12 doctors</span>
+                        <select class="form-select form-select-sm" style="width: auto;">
+                            <option>Sort by Rating</option>
+                            <option>Sort by Name</option>
+                            <option>Sort by Experience</option>
+                            <option>Sort by Distance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row" id="doctorsList">
+                    <!-- Doctor Cards -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 shadow-sm doctor-card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 text-center">
+                                        <i class="fas fa-user-md fa-4x text-primary mb-2"></i>
+                                        <div class="availability-badge">
+                                            <span class="badge bg-success">Available Today</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h5 class="card-title mb-1">Dr. Sarah Johnson</h5>
+                                        <p class="text-primary mb-1">Cardiologist</p>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <span class="ms-2">5.0 (120 reviews)</span>
+                                        </div>
+                                        <p class="text-muted small mb-2">
+                                            <i class="fas fa-map-marker-alt me-1"></i>New York, NY
+                                        </p>
+                                        <p class="text-muted small mb-3">15+ years experience in cardiovascular medicine</p>
+                                        <div class="btn-group w-100" role="group">
+                                            <button class="btn btn-primary btn-sm" onclick="bookAppointment('dr-johnson')">
+                                                <i class="fas fa-calendar me-1"></i>Book
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="viewProfile('dr-johnson')">
+                                                <i class="fas fa-eye me-1"></i>Profile
+                                            </button>
+                                            <button class="btn btn-outline-success btn-sm" onclick="sendMessage('dr-johnson')">
+                                                <i class="fas fa-comments me-1"></i>Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 shadow-sm doctor-card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 text-center">
+                                        <i class="fas fa-user-md fa-4x text-primary mb-2"></i>
+                                        <div class="availability-badge">
+                                            <span class="badge bg-warning">Next Available: Tomorrow</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h5 class="card-title mb-1">Dr. Michael Chen</h5>
+                                        <p class="text-primary mb-1">Neurologist</p>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <span class="ms-2">4.9 (98 reviews)</span>
+                                        </div>
+                                        <p class="text-muted small mb-2">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Los Angeles, CA
+                                        </p>
+                                        <p class="text-muted small mb-3">Specialist in neurological disorders and brain health</p>
+                                        <div class="btn-group w-100" role="group">
+                                            <button class="btn btn-primary btn-sm" onclick="bookAppointment('dr-chen')">
+                                                <i class="fas fa-calendar me-1"></i>Book
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="viewProfile('dr-chen')">
+                                                <i class="fas fa-eye me-1"></i>Profile
+                                            </button>
+                                            <button class="btn btn-outline-success btn-sm" onclick="sendMessage('dr-chen')">
+                                                <i class="fas fa-comments me-1"></i>Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 shadow-sm doctor-card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 text-center">
+                                        <i class="fas fa-user-md fa-4x text-primary mb-2"></i>
+                                        <div class="availability-badge">
+                                            <span class="badge bg-success">Available Today</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h5 class="card-title mb-1">Dr. Emily Rodriguez</h5>
+                                        <p class="text-primary mb-1">Pediatrician</p>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <span class="ms-2">5.0 (156 reviews)</span>
+                                        </div>
+                                        <p class="text-muted small mb-2">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Chicago, IL
+                                        </p>
+                                        <p class="text-muted small mb-3">Dedicated to children's health and development</p>
+                                        <div class="btn-group w-100" role="group">
+                                            <button class="btn btn-primary btn-sm" onclick="bookAppointment('dr-rodriguez')">
+                                                <i class="fas fa-calendar me-1"></i>Book
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="viewProfile('dr-rodriguez')">
+                                                <i class="fas fa-eye me-1"></i>Profile
+                                            </button>
+                                            <button class="btn btn-outline-success btn-sm" onclick="sendMessage('dr-rodriguez')">
+                                                <i class="fas fa-comments me-1"></i>Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 shadow-sm doctor-card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 text-center">
+                                        <i class="fas fa-user-md fa-4x text-primary mb-2"></i>
+                                        <div class="availability-badge">
+                                            <span class="badge bg-secondary">Busy</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h5 class="card-title mb-1">Dr. Robert Wilson</h5>
+                                        <p class="text-primary mb-1">Dermatologist</p>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="far fa-star text-warning"></i>
+                                            <span class="ms-2">4.2 (87 reviews)</span>
+                                        </div>
+                                        <p class="text-muted small mb-2">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Miami, FL
+                                        </p>
+                                        <p class="text-muted small mb-3">Expert in skin conditions and cosmetic dermatology</p>
+                                        <div class="btn-group w-100" role="group">
+                                            <button class="btn btn-primary btn-sm" onclick="bookAppointment('dr-wilson')">
+                                                <i class="fas fa-calendar me-1"></i>Book
+                                            </button>
+                                            <button class="btn btn-outline-primary btn-sm" onclick="viewProfile('dr-wilson')">
+                                                <i class="fas fa-eye me-1"></i>Profile
+                                            </button>
+                                            <button class="btn btn-outline-success btn-sm" onclick="sendMessage('dr-wilson')">
+                                                <i class="fas fa-comments me-1"></i>Message
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Doctor list pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Profile Modal -->
+    <div class="modal fade" id="doctorProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="doctorProfileTitle">Dr. Sarah Johnson</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-user-md fa-5x text-primary mb-3"></i>
+                            <h5>Dr. Sarah Johnson</h5>
+                            <p class="text-primary">Cardiologist</p>
+                            <div class="rating mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="ms-2">5.0 (120 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h6>About</h6>
+                            <p class="text-muted">Dr. Sarah Johnson is a board-certified cardiologist with over 15 years of experience in cardiovascular medicine. She specializes in preventive cardiology, heart disease management, and cardiac rehabilitation.</p>
+                            
+                            <h6>Education</h6>
+                            <ul class="text-muted">
+                                <li>MD - Harvard Medical School</li>
+                                <li>Residency - Johns Hopkins Hospital</li>
+                                <li>Fellowship - Mayo Clinic</li>
+                            </ul>
+
+                            <h6>Languages</h6>
+                            <p class="text-muted">English, Spanish</p>
+
+                            <h6>Office Hours</h6>
+                            <p class="text-muted">Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reviews Section -->
+                    <div class="mt-4">
+                        <h6>Recent Reviews</h6>
+                        <div class="review-item p-3 bg-light rounded mb-2">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="rating small">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                    <p class="mb-1 small">"Excellent doctor, very knowledgeable and caring."</p>
+                                    <small class="text-muted">- Anonymous Patient</small>
+                                </div>
+                                <small class="text-muted">2 days ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success">Send Message</button>
+                    <button type="button" class="btn btn-primary">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/doctors.js"></script>
+</body>
+</html>

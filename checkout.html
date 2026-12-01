@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles/main.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>ShopHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=clothing">Clothing</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=home">Home & Garden</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=sports">Sports</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-container me-3">
+                        <input type="search" class="form-control" placeholder="Search products..." id="searchInput">
+                    </div>
+                    <a href="cart.html" class="btn btn-outline-light position-relative me-2">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge badge bg-warning text-dark" id="cartCount">0</span>
+                    </a>
+               <div id="auth-area">
+    <!-- Content will be dynamically inserted -->
+</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="py-5" style="margin-top: 76px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="display-6 fw-bold mb-4">Checkout</h1>
+                    <nav aria-label="breadcrumb" class="mb-4">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+                            <li class="breadcrumb-item active">Checkout</li>
+                        </ol>
+                    </nav>
+
+                    <!-- Progress Steps -->
+                    <div class="checkout-progress mb-5">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="step active" id="step1">
+                                    <div class="step-number">1</div>
+                                    <div class="step-title">Shipping</div>
+                                </div>
+                            </div>
+                          
+                            <div class="col-md-4">
+                                <div class="step" id="step3">
+                                    <div class="step-number">2</div>
+                                    <div class="step-title">Review</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Checkout Form -->
+                <div class="col-lg-8">
+                    <form id="checkoutForm">
+                        <!-- Step 1: Shipping Information -->
+                        <div class="checkout-step" id="shippingStep">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Shipping Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="firstName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="lastName" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="address" class="form-label">Address</label>
+                                            <input type="text" class="form-control" id="address" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="city" class="form-label">City</label>
+                                            <input type="text" class="form-control" id="city" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="state" class="form-label">State</label>
+                                            <select class="form-select" id="state" required>
+                                                <option value="">Choose...</option>
+                                                <option value="CA">California</option>
+                                                <option value="NY">New York</option>
+                                                <option value="TX">Texas</option>
+                                                <option value="FL">Florida</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="zip" class="form-label">Zip</label>
+                                            <input type="text" class="form-control" id="zip" required>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-primary mt-3" id="nextToPayment">
+                                        Continue to Payment <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Payment Information -->
+                    
+                        <!-- Step 3: Review Order -->
+                        <div class="checkout-step d-none" id="reviewStep">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Review Your Order</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="order-review" id="orderReview">
+                                        <!-- Order review will be populated by JavaScript -->
+                                    </div>
+                                    <div class="d-flex gap-2 mt-4">
+                                        <button type="button" class="btn btn-outline-secondary" id="backToPayment">
+                                            <i class="fas fa-arrow-left me-2"></i>Back
+                                        </button>
+                                        <button type="submit" class="btn btn-success" id="placeOrder">
+                                            <i class="fas fa-check me-2"></i>Pay now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="card position-sticky" style="top: 100px;" id="hg">
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Success Modal -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    <h3 class="mt-3 mb-3">Order Placed Successfully!</h3>
+                    <p class="text-muted mb-4">Thank you for your purchase. You will receive an email confirmation shortly.</p>
+                    <p class="fw-bold">Order Number: <span id="orderNumber"></span></p>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="text-center text-white-50">
+                <p>&copy; 2025 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/kj.js"></script>
+   <script>
+   
+  document.addEventListener('DOMContentLoaded', () => {
+    const subtotal = localStorage.getItem('subtotal');
+    const shipping = localStorage.getItem('shipping');
+    const tax = localStorage.getItem('tax');
+    const total = localStorage.getItem('total');
+
+    const order = document.getElementById('hg');
+    order.innerHTML += `
+      <div class="card-header">
+        <h5 class="mb-0">Order Summary</h5>
+      </div>
+      <div class="card-body">
+        <div id="checkoutSummary">
+          <!-- Summary will be populated by JavaScript -->
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Subtotal:</span>
+          <span id="checkoutSubtotal">$${subtotal}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Shipping:</span>
+          <span id="checkoutShipping">$${shipping}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Tax:</span>
+          <span id="checkoutTax">$${tax}</span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between fw-bold h5">
+          <span>Total:</span>
+          <span id="checkoutTotal">${formatCurrency(total)}</span>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please log in to place an order.');
+        return;
+      }
+const fullName = `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`;
+  localStorage.setItem('name', fullName);
+
+  // ✅ Save other fields
+  localStorage.setItem('email', document.getElementById('email').value);
+  localStorage.setItem('address', document.getElementById('address').value);
+  localStorage.setItem('city', document.getElementById('city').value);
+  localStorage.setItem('state', document.getElementById('state').value);
+  localStorage.setItem('zip', document.getElementById('zip').value);
+
+  
+      const total = parseFloat(localStorage.getItem('total')) * 100; // convert to cents
+       console.log("amount:",total);
+      try {
+        // Create Stripe checkout session only
+        const paymentResponse = await fetch('http://localhost:3000/api/payment/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: total,
+            currency: 'usd',
+            productName: 'Order Payment'
+          }),
+        });
+
+        const paymentData = await paymentResponse.json();
+        if (paymentData.url) {
+          window.location.href = paymentData.url; // Redirect to Stripe Checkout
+        } else {
+          alert('Failed to create Stripe session: ' + (paymentData.error || 'Unknown error.'));
+        }
+      } catch (error) {
+        console.error('Checkout failed:', error);
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  });
+
+
+   </script>
+</body>
+</html>

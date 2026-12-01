@@ -1,0 +1,39 @@
+<h2>My Orders</h2>
+<div id="ordersList"></div>
+
+<script>
+async function loadOrders() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    document.getElementById('ordersList').innerText = 'Please log in to see your orders.';
+    return;
+  }
+
+  const response = await fetch('http://localhost:3000/api/orders/my-orders', {
+    headers: { 'Authorization': 'Bearer ' + token }
+  });
+
+  const orders = await response.json();
+  if (!orders.length) {
+    document.getElementById('ordersList').innerText = 'No orders found.';
+    return;
+  }
+
+  let html = '';
+  let currentOrder = null;
+
+  orders.forEach(order => {
+    if (currentOrder !== order.order_id) {
+      if (currentOrder) html += '</ul>';
+      html += `<h3>Order #${order.order_id} - $${order.total_amount} (${order.status})</h3><ul>`;
+      currentOrder = order.order_id;
+    }
+    html += `<li>${order.product_name} - Qty: ${order.quantity} - $${order.price}</li>`;
+  });
+
+  html += '</ul>';
+  document.getElementById('ordersList').innerHTML = html;
+}
+
+loadOrders();
+</script>

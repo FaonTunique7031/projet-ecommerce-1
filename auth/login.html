@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HealthCare Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="container-fluid vh-100">
+        <div class="row h-100">
+            <!-- Left Side - Image/Branding -->
+            <div class="col-lg-6 d-none d-lg-block auth-left">
+                <div class="d-flex flex-column justify-content-center align-items-center h-100 text-white">
+                    <div class="text-center">
+                        <i class="fas fa-heartbeat display-1 mb-4"></i>
+                        <h2 class="fw-bold mb-3">Welcome Back!</h2>
+                        <p class="lead">Access your healthcare dashboard and connect with your doctors</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="col-lg-6 d-flex align-items-center">
+                <div class="w-100 p-4">
+                    <div class="auth-form-container mx-auto">
+                        <div class="text-center mb-4">
+                            <a href="../index.html" class="text-decoration-none">
+                                <h3 class="text-primary fw-bold">
+                                    <i class="fas fa-heartbeat me-2"></i>HealthCare Pro
+                                </h3>
+                            </a>
+                            <p class="text-muted">Sign in to your account</p>
+                        </div>
+
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control form-control-lg" id="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control form-control-lg" id="password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="userRole" class="form-label">Login as</label>
+                                <select class="form-select form-select-lg" id="userRole" required>
+                                    <option value="">Select your role</option>
+                                    <option value="client">Patient/Client</option>
+                                    <option value="doctor">Doctor</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <a href="#" class="text-primary text-decoration-none">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-muted">Don't have an account? 
+                                    <a href="signup.html" class="text-primary text-decoration-none fw-bold">Sign up here</a>
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Demo Login Buttons -->
+                        <div class="mt-4 pt-4 border-top">
+                            <p class="text-center text-muted small mb-3">Quick Demo Login:</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary" onclick="demoLogin('client')">
+                                    <i class="fas fa-user me-2"></i>Login as Patient
+                                </button>
+                                <button class="btn btn-outline-success" onclick="demoLogin('doctor')">
+                                    <i class="fas fa-user-md me-2"></i>Login as Doctor
+                                </button>
+                                <button class="btn btn-outline-warning" onclick="demoLogin('admin')">
+                                    <i class="fas fa-user-shield me-2"></i>Login as Admin
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

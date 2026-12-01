@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles/main.css" rel="stylesheet">
+</head>
+<style>
+    .products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+</style>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>ShopHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item category-filter" href="#" data-category="electronics">Electronics</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="clothing">Clothing</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="home">Home & Garden</a></li>
+                            <li><a class="dropdown-item category-filter" href="#" data-category="sports">Sports</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-container me-3">
+                        <input type="search" class="form-control" placeholder="Search products..." id="searchInput">
+                    </div>
+                    <a href="cart.html" class="btn btn-outline-light position-relative me-2">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge badge bg-warning text-dark" id="cartCount">0</span>
+                    </a>
+                               <div id="auth-area">
+    <!-- Content will be dynamically inserted -->
+</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="display-6 fw-bold">Our Products</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active">Products</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Filters</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Category Filter -->
+                            <div class="mb-4">
+                                <h6>Categories</h6>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="electronics" id="electronics">
+                                    <label class="form-check-label" for="electronics">Electronics</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="clothing" id="clothing">
+                                    <label class="form-check-label" for="clothing">Clothing</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="home" id="home">
+                                    <label class="form-check-label" for="home">Home & Garden</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="sports" id="sports">
+                                    <label class="form-check-label" for="sports">Sports</label>
+                                </div>
+                            </div>
+
+                            <!-- Price Range -->
+                            <div class="mb-4">
+                                <h6>Price Range</h6>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" placeholder="Min" id="minPrice">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" placeholder="Max" id="maxPrice">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rating Filter -->
+                            <div class="mb-4">
+                                <h6>Minimum Rating</h6>
+                                <select class="form-select" id="ratingFilter">
+                                    <option value="">Any Rating</option>
+                                    <option value="4">4+ Stars</option>
+                                    <option value="3">3+ Stars</option>
+                                    <option value="2">2+ Stars</option>
+                                    <option value="1">1+ Stars</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary w-100" id="applyFilters">Apply Filters</button>
+                            <button class="btn btn-outline-secondary w-100 mt-2" id="clearFilters">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <!-- Sort and View Options -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <span class="text-muted" id="productCount">Loading products...</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <select class="form-select form-select-sm" id="sortSelect" style="width: auto;">
+                                <option value="name">Sort by Name</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="row g-4" id="productsGrid">
+
+
+       </div>
+
+                    <!-- Pagination -->
+                    
+<div class="pagination-controls">
+  <button id="prevBtn" onclick="prevPage()">Previous</button>
+  <button id="nextBtn" onclick="nextPage()">Next</button>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <h5 class="mb-3">ShopHub</h5>
+                    <p class="text-white-50">Your trusted online shopping destination with quality products and exceptional service.</p>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white-50 text-decoration-none">Products</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="mb-3">Customer Service</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">FAQ</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Shipping Info</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Returns</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-envelope me-2"></i>support@shophub.com
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4 text-white-50">
+            <div class="text-center text-white-50">
+                <p>&copy; 2025 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+<script src="js/kj.js"></script>
+<script>
+let allProducts = [];
+let filteredProducts = [];
+let currentPage = 1;
+const productsPerPage = 9;
+let totalPages = 1;
+
+// Load all products from backend
+async function loadAllProducts() {
+  try {
+    const response = await fetch('http://localhost:3000/api/products');
+    allProducts = await response.json();
+
+    if (!Array.isArray(allProducts)) {
+      throw new Error('Invalid data received from server');
+    }
+
+    filteredProducts = [...allProducts]; // initialize filter
+    totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+    renderProducts();
+    updatePaginationButtons();
+    updateCartBadge();
+  } catch (error) {
+    console.error("Error fetching products:", error);
+  }
+}
+
+// Apply filters
+function applyFilters() {
+  const searchValue = document.getElementById('searchInput').value.toLowerCase();
+  const selectedCategories = Array.from(document.querySelectorAll('.category-checkbox:checked')).map(cb => cb.value.toLowerCase());
+  const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+  const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+  const minRating = parseInt(document.getElementById('ratingFilter').value) || 0;
+
+  filteredProducts = allProducts.filter(product => {
+    const matchCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category.toLowerCase());
+    const matchSearch = product.name.toLowerCase().includes(searchValue);
+    const matchPrice = parseFloat(product.price) >= minPrice && parseFloat(product.price) <= maxPrice;
+    const matchRating = (product.rating || 0) >= minRating;
+    return matchCategory && matchSearch && matchPrice && matchRating;
+  });
+
+  currentPage = 1;
+  totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  renderProducts();
+  updatePaginationButtons();
+}
+
+// Clear filters
+function clearFilters() {
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.category-checkbox').forEach(cb => cb.checked = false);
+  document.getElementById('minPrice').value = '';
+  document.getElementById('maxPrice').value = '';
+  document.getElementById('ratingFilter').value = '';
+
+  filteredProducts = [...allProducts];
+  currentPage = 1;
+  totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  renderProducts();
+  updatePaginationButtons();
+}
+
+// Render products
+function renderProducts() {
+  const container = document.getElementById('productsGrid');
+  const productCount = document.getElementById('productCount');
+
+  container.innerHTML = '';
+
+  if (filteredProducts.length === 0) {
+    productCount.innerText = 'No products found';
+    return;
+  }
+
+  productCount.innerText = `Showing ${filteredProducts.length} product(s)`;
+
+  const startIndex = (currentPage - 1) * productsPerPage;
+  const endIndex = startIndex + productsPerPage;
+  const currentProducts = filteredProducts.slice(startIndex, endIndex);
+
+  currentProducts.forEach(product => {
+    container.innerHTML += `
+      <div class="col-md-4 col-sm-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <img src="${product.photo}" class="card-img-top" alt="${product.name}">
+          <div class="card-body">
+            <h5 class="card-title">${product.name}</h5>
+            <p class="card-text text-muted">$${product.price}</p>
+            <p class="text-warning">${'★'.repeat(product.rating || 0)}${'☆'.repeat(5 - (product.rating || 0))}</p>
+            <button class="btn btn-primary w-100">
+              <i class="fas fa-cart-plus me-2"></i>Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  attachAddToCartEvents(); // attach click events
+}
+
+// Attach Add to Cart button events
+function attachAddToCartEvents() {
+  const buttons = document.querySelectorAll('.btn.btn-primary');
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', async () => {
+      const product = filteredProducts[(currentPage - 1) * productsPerPage + index - 1];
+      await addToCart(product.id, 1); // quantity = 1
+    });
+  });
+}
+
+// Add to cart function
+async function addToCart(productId, quantity = 1) {
+  try {
+    const token = localStorage.getItem('token'); // JWT token
+
+    if (!token) {
+      alert('Please log in to add products to your cart.');
+      return;
+    }
+console.log(token);
+    // Send POST request to backend
+    const response = await fetch('http://localhost:3000/api/cart/add', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({ product_id: productId, quantity })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert('Product added to cart!');
+      updateCartBadge(); // Update cart count badge if you have this function
+    } else {
+      alert(`Error1: ${data.message}`);
+    }
+
+  } catch (error) {
+    console.error('Add to cart error:', error);
+    alert('Something went wrong. Try again.');
+  }
+}
+
+// Update cart badge
+async function updateCartBadge() {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    const response = await fetch('http://localhost:3000/api/cart', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+
+    const cartItems = await response.json();
+    const cartCount = document.getElementById('cartCount');
+    cartCount.innerText = cartItems.length;
+  } catch (error) {
+    console.error('Cart badge error:', error);
+  }
+}
+
+// Pagination
+function updatePaginationButtons() {
+  document.getElementById('prevBtn').disabled = currentPage <= 1;
+  document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (currentPage > 1) {
+    currentPage--;
+    renderProducts();
+    updatePaginationButtons();
+  }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (currentPage < totalPages) {
+    currentPage++;
+    renderProducts();
+    updatePaginationButtons();
+  }
+});
+
+// Filter buttons
+document.getElementById('applyFilters').addEventListener('click', applyFilters);
+document.getElementById('clearFilters').addEventListener('click', clearFilters);
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+document.getElementById('sortSelect').addEventListener('change', sortProducts);
+
+// Sorting
+function sortProducts() {
+  const sortOption = document.getElementById('sortSelect').value;
+
+  filteredProducts.sort((a, b) => {
+    if (sortOption === 'name') return a.name.localeCompare(b.name);
+    if (sortOption === 'price-low') return parseFloat(a.price) - parseFloat(b.price);
+    if (sortOption === 'price-high') return parseFloat(b.price) - parseFloat(a.price);
+    if (sortOption === 'rating') return (b.rating || 0) - (a.rating || 0);
+    return 0;
+  });
+
+  currentPage = 1;
+  renderProducts();
+  updatePaginationButtons();
+}
+
+// Load products on page load
+document.addEventListener("DOMContentLoaded", loadAllProducts);
+</script>
+
+
+
+
+</body>
+</html>

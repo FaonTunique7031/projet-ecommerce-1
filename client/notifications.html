@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - HealthCare Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-primary" href="../index.html">
+                <i class="fas fa-heartbeat me-2"></i>HealthCare Pro
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Notifications</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" onclick="markAllAsRead()">
+                            <i class="fas fa-check me-2"></i>Mark All Read
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="clearAll()">
+                            <i class="fas fa-trash me-2"></i>Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notification Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <select class="form-select" id="typeFilter">
+                                    <option value="">All Types</option>
+                                    <option value="appointment">Appointments</option>
+                                    <option value="message">Messages</option>
+                                    <option value="reminder">Reminders</option>
+                                    <option value="system">System</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="unread">Unread</option>
+                                    <option value="read">Read</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select" id="timeFilter">
+                                    <option value="">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications List -->
+                <div id="notificationsList">
+                    <!-- Today's Notifications -->
+                    <div class="mb-4">
+                        <h5 class="text-muted mb-3">Today</h5>
+                        
+                        <!-- Unread Appointment Reminder -->
+                        <div class="card mb-3 border-start border-warning border-4 notification-item" data-type="reminder" data-status="unread">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-warning text-white rounded-circle p-2">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fw-bold">Appointment Reminder</h6>
+                                                <p class="mb-2 text-muted">Your appointment with Dr. Sarah Johnson is tomorrow at 10:00 AM. Please arrive 15 minutes early.</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>2 hours ago
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-warning text-dark">Unread</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="markAsRead(this)">Mark as Read</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New Message -->
+                        <div class="card mb-3 border-start border-info border-4 notification-item" data-type="message" data-status="unread">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-info text-white rounded-circle p-2">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fw-bold">New Message from Dr. Johnson</h6>
+                                                <p class="mb-2 text-muted">Your test results are ready for review. Please check your messages for detailed information.</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>4 hours ago
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-info">Unread</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="chat.html">View Message</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="markAsRead(this)">Mark as Read</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medication Reminder -->
+                        <div class="card mb-3 border-start border-success border-4 notification-item" data-type="reminder" data-status="read">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-success text-white rounded-circle p-2">
+                                            <i class="fas fa-pills"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Medication Reminder</h6>
+                                                <p class="mb-2 text-muted">Time to take your daily medication. Don't forget to take it with food.</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>6 hours ago
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-secondary">Read</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yesterday's Notifications -->
+                    <div class="mb-4">
+                        <h5 class="text-muted mb-3">Yesterday</h5>
+                        
+                        <!-- Appointment Confirmation -->
+                        <div class="card mb-3 border-start border-primary border-4 notification-item" data-type="appointment" data-status="read">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-primary text-white rounded-circle p-2">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Appointment Confirmed</h6>
+                                                <p class="mb-2 text-muted">Your appointment with Dr. Michael Chen has been confirmed for Dec 28, 2024 at 2:30 PM.</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>Yesterday, 3:15 PM
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-secondary">Read</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="reservations.html">View Appointment</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Update -->
+                        <div class="card mb-3 border-start border-secondary border-4 notification-item" data-type="system" data-status="read">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-secondary text-white rounded-circle p-2">
+                                            <i class="fas fa-cog"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">System Update</h6>
+                                                <p class="mb-2 text-muted">HealthCare Pro has been updated with new features. Check out the improved messaging system!</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>Yesterday, 12:00 PM
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-secondary">Read</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- This Week -->
+                    <div class="mb-4">
+                        <h5 class="text-muted mb-3">This Week</h5>
+                        
+                        <!-- Welcome Message -->
+                        <div class="card mb-3 border-start border-success border-4 notification-item" data-type="system" data-status="read">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start">
+                                    <div class="notification-icon me-3">
+                                        <div class="bg-success text-white rounded-circle p-2">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Welcome to HealthCare Pro!</h6>
+                                                <p class="mb-2 text-muted">Thank you for joining our healthcare platform. We're here to help you manage your health journey effectively.</p>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>3 days ago
+                                                </small>
+                                            </div>
+                                            <div class="notification-actions">
+                                                <span class="badge bg-secondary">Read</span>
+                                                <div class="dropdown ms-2">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="deleteNotification(this)">Delete</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State (initially hidden) -->
+                <div id="emptyState" class="text-center py-5" style="display: none;">
+                    <i class="fas fa-bell-slash fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No notifications found</h4>
+                    <p class="text-muted">You're all caught up! New notifications will appear here.</p>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Notifications pagination" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+</body>
+</html>
